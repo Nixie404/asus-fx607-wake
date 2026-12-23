@@ -1,5 +1,5 @@
 [Unit]
-Description=ASUS FX607VJ BIOS 340 GPE02 wake workaround
+Description=ASUS FX607VJ BIOS 340/341 GPE02 wake workaround
 After=systemd-modules-load.service
 Before=sleep.target
 
