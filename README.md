@@ -1,7 +1,7 @@
 # ASUS FX607VJ lid wake workaround
 
 Experimental Linux DKMS module for **ASUS TUF Gaming F16 FX607VJ with BIOS
-FX607VJ.340**. Maintained by Nixie404.
+FX607VJ.340 or FX607VJ.341**. Maintained by Nixie404.
 
 ## Evidence and scope
 
@@ -14,10 +14,19 @@ The module registers GPE02 as wake-capable and arms its wake mask through
 the exported ACPI APIs. A second trace confirmed the wake bit remained
 enabled. The user then confirmed that opening the lid woke actual s2idle.
 
-Tested: one FX607VJ, BIOS 340, Ubuntu 26.04.1, kernel 7.0.0-38-generic.
-The module refuses other board/BIOS combinations. **Power-button and keyboard
-wake after applying the workaround are not yet verified.** Battery savings,
-S0ix residency, other firmware and other models are not established.
+Tested on FX607VJ:
+
+- BIOS 340, Ubuntu 26.04.1, kernel 7.0.0-38-generic: opening the lid woke
+  s2idle.
+- BIOS 341, CachyOS, kernel 7.4.0-1-cachyos-bore, DKMS 0.1.1: the module
+  loaded with `capability_added=1` and pressing a key on the internal
+  keyboard woke s2idle.
+
+The board/BIOS guard accepts only FX607VJ with BIOS 340 or 341; the module
+still validates the ACPI handles and baseline GPE02 state before changing
+anything. **Power-button wake and lid wake on BIOS 341 are not yet separately
+verified.** Battery savings, S0ix residency, other firmware and other models
+are not established.
 
 It does not patch firmware, replace ACPI event handlers, change GRUB, force
 S3 or change Windows settings. This is an experimental workaround, not a
@@ -42,7 +51,7 @@ On the target laptop, install headers matching its running kernel first
 install the `.deb`:
 
 ```sh
-sudo apt install ../fx607-gpe02-dkms_0.1.0-1_all.deb
+sudo apt install ../fx607-gpe02-dkms_0.1.1-1_all.deb
 ```
 
 This adds module source and DKMS state and builds/installs the module for
@@ -58,13 +67,13 @@ available, as a regular user:
 makepkg -s
 ```
 
-This creates `fx607-gpe02-dkms-0.1.0-1-x86_64.pkg.tar.zst`. It contains source;
+This creates `fx607-gpe02-dkms-0.1.1-1-x86_64.pkg.tar.zst`. It contains source;
 Arch's DKMS hooks perform kernel builds on installation and upgrades.
 Install the appropriate headers for your kernel (e.g. `linux-headers` or
 `linux-lts-headers`) and review the package before installing:
 
 ```sh
-sudo pacman -U ./fx607-gpe02-dkms-0.1.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./fx607-gpe02-dkms-0.1.1-1-x86_64.pkg.tar.zst
 ```
 
 The PKGBUILD uses checked-in local sources with actual SHA-256 hashes. This
@@ -101,8 +110,8 @@ API has no inverse operation. Removing autoload plus reboot restores baseline.
 External kernel modules taint the kernel and can cause crashes or unwanted
 wakeups. With Secure Boot enabled, module signatures/MOK enrollment may be
 required according to your distribution's DKMS setup. This project does not
-disable Secure Boot or enroll keys. A BIOS update disables this workaround's
-hardware match intentionally; investigate new firmware before broadening it.
+disable Secure Boot or enroll keys. A BIOS update changes the hardware match;
+inspect the new firmware's ACPI wake path and baseline before broadening it.
 
 ## GitHub Actions
 

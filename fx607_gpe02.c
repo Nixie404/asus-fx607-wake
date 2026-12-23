@@ -19,7 +19,8 @@ static int __init fx607_gpe02_init(void)
 	const char *bios = dmi_get_system_info(DMI_BIOS_VERSION);
 
 	if (!board || strcmp(board, "FX607VJ") ||
-	    !bios || strcmp(bios, "FX607VJ.340"))
+	    !bios || (strcmp(bios, "FX607VJ.340") &&
+		      strcmp(bios, "FX607VJ.341")))
 		return -ENODEV;
 	if (ACPI_FAILURE(acpi_get_handle(NULL, "\\_GPE._L02", &handle)) ||
 	    ACPI_FAILURE(acpi_get_handle(NULL, "\\_SB.PC00.LPCB.ECLV", &handle)))
@@ -66,4 +67,4 @@ static void __exit fx607_gpe02_exit(void)
 module_init(fx607_gpe02_init);
 module_exit(fx607_gpe02_exit);
 MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("Experimental FX607VJ BIOS 340 GPE02 wake-mask quirk");
+MODULE_DESCRIPTION("Experimental FX607VJ BIOS 340/341 GPE02 wake-mask quirk");

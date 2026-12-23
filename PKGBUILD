@@ -1,8 +1,8 @@
 # Maintainer: Nixie404 <tudormares30@gmail.com>
 pkgname=fx607-gpe02-dkms
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
-pkgdesc='Experimental ASUS FX607VJ BIOS 340 GPE02 lid wake workaround'
+pkgdesc='Experimental ASUS FX607VJ BIOS 340/341 GPE02 lid wake workaround'
 arch=('x86_64')
 license=('GPL-2.0-only')
 install=fx607-gpe02.install
@@ -12,12 +12,12 @@ optdepends=('linux-headers: headers for the standard Arch kernel'
 source=('fx607_gpe02.c' 'Makefile' 'dkms.conf' 'fx607-gpe02.service'
         'check-platform' 'README.md' 'LICENSE')
 # Populated with real hashes by scripts/update-arch-checksums.py.
-sha256sums=('e94225e0fcee3f30e0f17b94a55b817f4a40cd4bded4316e52c6a7753bfc3efa'
+sha256sums=('817a17e8004754151ec68d0ba705f70fd40acbb247d5921d789ececcf20ef9fb'
             'a090a95bd3f767d0cfc6a29e4c9b711da544e93842946a69ecc087c15814333f'
-            '849f81228660350fa9bc71123025943e0bea7fa7f82e28a57023953d2528fd7a'
-            '692713b4259b4b4e19c857cf9d5c3c83765daf111ee117b3678a1ae4d9dca785'
-            '5e7b5741a84e35e6e7ca3fadb88f8c93c853474ce58d58c2a1eb3db4292be36c'
-            'ed8d6c685e0637e3886488290cfc06e57a26a6585efcaae2a2b5b790b080cd1e'
+            '4d27915497bb9eaa4d055b385ce80a3bc391c50f50e587373d090441cae3c47c'
+            '0751285be1da717d3c1108709a9e366431b67ef90cc434b5814d9d6d01cd090b'
+            '6f00ae6f4fc49ddb6c86a30c7d1353f726fb995d0825129a194b111c59d58d97'
+            'a03d67d397648f0e1d866d6315bde87a209960faa80852099ab0a8a20552c31e'
             'edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6')
 
 package() {
